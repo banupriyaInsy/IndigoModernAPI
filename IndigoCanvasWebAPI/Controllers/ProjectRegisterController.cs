@@ -44,7 +44,7 @@ namespace IndigoCanvasWebAPI.Controllers
                 com = new MySqlCommand("proc_InsertIndigoTSO", con);
                 com.CommandType = CommandType.StoredProcedure;
                 com.Parameters.AddWithValue("@Mode", 1);
-                com.Parameters.AddWithValue("@UserID", "IndigoCV");
+                com.Parameters.AddWithValue("@UserID", "Polytol");
                 com.Parameters.AddWithValue("@Project_Id", 0);
                 com.Parameters.AddWithValue("@CustomerName", model.CustomerName);
                 com.Parameters.AddWithValue("@ProjectName", model.ProjectName);
@@ -73,8 +73,8 @@ namespace IndigoCanvasWebAPI.Controllers
                 com.Parameters.AddWithValue("@CPBorder3", null);
                 com.Parameters.AddWithValue("@CPHighlight3", null);
                 com.Parameters.AddWithValue("@CPSplRequest", null);
-                com.Parameters.AddWithValue("@Depot", "IndigoCV");
-                com.Parameters.AddWithValue("@DepotName", "Indigo Canvas");
+                com.Parameters.AddWithValue("@Depot", "Polytol");
+                com.Parameters.AddWithValue("@DepotName", "Polytol");
                 com.Parameters.AddWithValue("@DepotAd1", model.DepotAd1);
                 com.Parameters.AddWithValue("@DepotAd2", model.DepotAd2);
                 com.Parameters.AddWithValue("@DepotAd3", model.DepotAd3);
@@ -139,7 +139,7 @@ namespace IndigoCanvasWebAPI.Controllers
                 if (con.State == ConnectionState.Closed)
                     await con.OpenAsync();
 
-                using (MySqlCommand cmd = new MySqlCommand("SP_IndigoCVPreviewlist", con))
+                using (MySqlCommand cmd = new MySqlCommand("SP_PolytolPreviewlist", con))
                 {
                     cmd.CommandType = CommandType.StoredProcedure;
                     cmd.Parameters.AddWithValue("@Imode", 1);
@@ -210,10 +210,10 @@ namespace IndigoCanvasWebAPI.Controllers
                 if (con.State == ConnectionState.Closed)
                     await con.OpenAsync();
 
-                using (MySqlCommand cmd = new MySqlCommand("SP_IndigoCVPreviewlist", con))
+                using (MySqlCommand cmd = new MySqlCommand("SP_PolytolPreviewlist", con))
                 {
                     cmd.CommandType = CommandType.StoredProcedure;
-                    cmd.Parameters.AddWithValue("@Imode", 1);
+                    cmd.Parameters.AddWithValue("@Imode", 2);
                     cmd.Parameters.AddWithValue("@InUserId", OutletId.ToString());
                     cmd.Parameters.AddWithValue("@startDate", fromDateValue);
                     cmd.Parameters.AddWithValue("@endDate", toDateValue);
